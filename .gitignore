@@ -1,0 +1,19 @@
+# secrets
+.env
+
+# virtual environment
+.venv/
+
+# python cache
+__pycache__/
+*.pyc
+
+# test / tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
