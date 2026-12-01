@@ -68,12 +68,16 @@ def chat():
 def prompt():
     response = client.messages.create(
         model="claude-haiku-5-5",
-        output_config={"effort": "medium"},
-        system="Responde in one centence",
-        max_tokens=200,
+        output_config={"effort": "low"},
+        system="Respond in one sentence.",
+        max_tokens=1024,
         messages=messages
     )
-    return response.content[0].text;
+    # The response may start with a thinking block, so pick out the text block(s)
+    text = "".join(block.text for block in response.content if block.type == "text")
+    if not text:
+        text = f"(no answer - stop_reason: {response.stop_reason})"
+    return text
 
 def main() :
     print("Claude: How may I help you today? (type '/help' for commands)")
